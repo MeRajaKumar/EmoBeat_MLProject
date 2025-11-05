@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmoBeat - Emotion Based Music</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="logo">🎵 EmoBeat</h1>
+            <p class="tagline">Your emotions, your music</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section">
+                <h2>How are you feeling today?</h2>
+                <div class="input-container">
+                    <textarea 
+                        id="emotionInput" 
+                        placeholder="Type your feelings here... Example: I'm feeling happy and excited today! 🎉"
+                        rows="3"
+                    ></textarea>
+                    <button id="analyzeBtn" class="analyze-btn">
+                        <i class="fas fa-magic"></i>
+                        Find My Music
+                    </button>
+                </div>
+            </section>
+
+            <!-- Result Section -->
+            <section id="resultSection" class="result-section hidden">
+                <div class="emotion-result">
+                    <h3>We detected you're feeling:</h3>
+                    <div id="emotionDisplay" class="emotion-display">
+                        <!-- Emotion will be displayed here -->
+                    </div>
+                </div>
+
+                <!-- Music Player -->
+                <div class="player-section">
+                    <div class="now-playing">
+                        <h4>Now Playing</h4>
+                        <div id="nowPlaying" class="now-playing-info">
+                            <div class="song-info">
+                                <span id="currentSongTitle">Select a song to play</span>
+                                <span id="currentSongArtist"></span>
+                            </div>
+                            <div class="player-controls">
+                                <button id="prevBtn" class="control-btn"><i class="fas fa-backward"></i></button>
+                                <button id="playBtn" class="play-btn"><i class="fas fa-play"></i></button>
+                                <button id="nextBtn" class="control-btn"><i class="fas fa-forward"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <audio id="audioPlayer" controls class="hidden"></audio>
+                </div>
+
+                <!-- Songs List -->
+                <div class="songs-section">
+                    <h4>Recommended for you</h4>
+                    <div id="songsList" class="songs-grid">
+                        <!-- Songs will be populated here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading -->
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Analyzing your emotions...</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
