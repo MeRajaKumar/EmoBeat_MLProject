@@ -13,7 +13,7 @@ class EmotionDetector:
     def detect_emotion(self, text):
         text = text.lower().strip()
         
-        # Count keyword matches for each emotion
+        
         emotion_scores = {emotion: 0 for emotion in self.emotion_keywords}
         
         for emotion, keywords in self.emotion_keywords.items():
@@ -21,10 +21,10 @@ class EmotionDetector:
                 if re.search(r'\b' + re.escape(keyword) + r'\b', text):
                     emotion_scores[emotion] += 1
         
-        # Get emotion with highest score
+       
         detected_emotion = max(emotion_scores, key=emotion_scores.get)
         
-        # If no keywords found, use sentiment analysis
+        
         if emotion_scores[detected_emotion] == 0:
             return self._analyze_sentiment(text)
         
